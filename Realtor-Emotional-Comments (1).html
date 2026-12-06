@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Emotional Connection — Realtor Comment Library</title><style>*{box-sizing:border-box}body{margin:0;background:#f6f3ee;color:#302821;font:17px system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:24px}header{background:#49392f;color:white;padding:24px;border-radius:12px}h1{margin:0;font-size:30px}header p{margin:8px 0 0}.tools{position:sticky;top:0;background:#f6f3ee;padding:16px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}input,select,button{font:inherit;padding:10px;border:1px solid #b6a99d;border-radius:7px}input[type=search]{flex:1;min-width:180px}button{background:#49392f;color:white;cursor:pointer}button:disabled{opacity:.5}article{background:white;border:1px solid #ddd4ca;border-radius:9px;padding:16px;margin:10px 0;display:flex;gap:16px;align-items:center}article div{flex:1}article p{margin:5px 0;line-height:1.5;white-space:pre-wrap}small{color:#76675b}label{font-size:14px}#status{min-height:24px}button:focus-visible{outline:3px solid #ba873d}@media(max-width:550px){article{align-items:flex-start}main{padding:12px}}</style><main><header><h1>The Emotional Connection</h1><p>Realtor Comment Library · 36 personalized closing gift comments</p></header><div class="tools"><input id="search" type="search" placeholder="Search comments…" aria-label="Search comments"><select id="category" aria-label="Category"><option value="all">All 36 comments</option></select><button id="random">Copy random comment</button><label><input type="checkbox" id="signature"> Include signature</label><label><input type="checkbox" id="website"> Include website</label></div><div id="status" role="status"></div><section id="results"></section></main><script>
+const groups=[['I could live there!',[
+"Boy, I could see myself living there! What a beautiful home to commemorate with a personalized wooden closing gift.",
+"Wow! Somebody is going to be very lucky to call this place home. I’d love to help make their closing day even more memorable with a custom engraved wine box.",
+"Now that's a home I could fall in love with! Imagine receiving a personalized keepsake featuring an engraving of this beautiful property.",
+"That's a winner! A home this special deserves an equally special closing gift. Let's collaborate and commemorate!",
+"Oh my goodness, what a beautiful place to call home! I create personalized wooden gift boxes that help preserve that excitement for years.",
+"If houses could steal your heart, this one certainly would! What a wonderful opportunity for a personalized housewarming keepsake.",
+"I wouldn't mind waking up here every morning! This home would make a beautiful engraving on one of my handcrafted wine gift boxes.",
+"Now that's my kind of home! I’d love to see this property commemorated on a personalized vintage-style wine box.",
+"Somebody's dream is about to come true! Let's capture that special moment with a handcrafted closing gift featuring their new home.",
+"This one certainly caught my eye! A personalized wooden keepsake would be a wonderful way to celebrate the new homeowners.",
+"I can almost imagine sitting there with my morning coffee! What a beautiful property to feature on a personalized gift box.",
+"What a gem! I'd love to help turn the excitement of buying this home into a keepsake that lasts."
+]],['Heartwarming & sentimental',[
+"There's something about this home that just makes you smile! A personalized closing gift could preserve that feeling long after moving day.",
+"You can almost feel the memories waiting to be made here. That's exactly why I love creating personalized wooden housewarming gifts.",
+"What a wonderful place to begin a new chapter! Let's commemorate it with a handcrafted keepsake featuring the home itself.",
+"This looks like the kind of home where wonderful family memories begin. A personalized vintage wine box would make a meaningful closing gift.",
+"Imagine the excitement of receiving the keys to this beauty! Now imagine receiving a handcrafted gift engraved with the very home you just purchased.",
+"Some homes just have a special feeling about them. I'd love to capture that feeling on a personalized wooden presentation box.",
+"This photo makes me think of family gatherings, laughter and new beginnings. What a wonderful home to commemorate with a personalized keepsake.",
+"A house becomes a home when the memories begin. My personalized wooden gift boxes help celebrate that very first memory.",
+"What a beautiful backdrop for someone's next chapter in life! A custom engraved closing gift would make that moment even more special.",
+"I love seeing homes that make you dream a little. Vintage gifting with a personalized touch is a wonderful way to celebrate those dreams.",
+"Just imagine the smiles on closing day! A handcrafted wine box featuring their new home could make those smiles last even longer.",
+"There's a story waiting to unfold behind that front door. Let's celebrate the beginning with a personalized gift worth keeping."
+]],["That's a winner! — Enthusiastic & memorable",[
+"Now that's a showstopper! A property this impressive deserves a closing gift that's displayable, not disposable.",
+"Absolutely stunning! I'd love to see this beautiful home laser engraved on one of my personalized wooden wine boxes.",
+"You knocked it out of the park with this one! Let's give the new homeowners a closing gift they'll be proud to display.",
+"This one has the WOW factor! A personalized vintage-style wine box could bring a little more WOW to closing day.",
+"What a knockout! A home this memorable deserves a gift that won't be forgotten or re-gifted.",
+"Now that's something to celebrate! My handcrafted closing gifts are designed to live on a shelf, not disappear into a closet.",
+"This beauty deserves more than an ordinary closing gift! Let's create something personalized, displayable and memorable.",
+"Talk about making a great first impression! Imagine making an equally wonderful impression with a custom engraved housewarming gift.",
+"I'd give this one two thumbs up! A personalized vintage wine box featuring this property would be a wonderful finishing touch.",
+"Wow, wow, wow! What a beautiful property to commemorate with a one-of-a-kind wooden keepsake.",
+"This home is a conversation starter! Why not make the closing gift a conversation starter too? Displayable, not disposable.",
+"That's a home worth celebrating! Let's collaborate and create a personalized closing gift that keeps the memory alive."
+]]];
+const $=id=>document.getElementById(id);const all=groups.flatMap(([name,items],i)=>items.map((text,j)=>({name,text,i,n:i*12+j+1})));groups.forEach(([name],i)=>$('category').add(new Option(name,String(i))));let visible=[];function formatted(item){return item.text+($('signature').checked?'\n\nScott Rogers | Gift Box Maker':'')+($('website').checked?'\nhttps://personalizedwineboxes.com':'')}
+async function copy(item,button){const value=formatted(item);try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(value)}catch(e){const t=document.createElement('textarea');t.value=value;document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();if(!ok){window.prompt('Copy this comment manually:',value);return}}$('status').textContent='Copied comment '+item.n+' to clipboard.';if(button)button.textContent='Copied!'}
+function render(){visible=all.filter(x=>($('category').value==='all'||String(x.i)===$('category').value)&&x.text.toLowerCase().includes($('search').value.toLowerCase()));$('status').textContent=visible.length+' comments available';$('random').disabled=!visible.length;$('results').replaceChildren();for(const item of visible){const a=document.createElement('article'),d=document.createElement('div'),s=document.createElement('small'),p=document.createElement('p'),b=document.createElement('button');s.textContent=item.n+' · '+item.name;p.textContent=formatted(item);b.textContent='Copy';b.onclick=()=>copy(item,b);d.append(s,p);a.append(d,b);$('results').append(a)}}$('search').oninput=render;for(const id of ['category','signature','website'])$(id).onchange=render;$('random').onclick=()=>{if(visible.length)copy(visible[Math.floor(Math.random()*visible.length)])};render();</script></html>
